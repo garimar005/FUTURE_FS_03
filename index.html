@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>The Eleven : 11 Unisex Salon</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #f5f3f0;
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            width: 100%;
+            background: rgba(0,0,0,0.8);
+            padding: 15px 0;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        nav a:hover {
+            color: #f8c8dc;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            margin-top: 10px;
+            font-size: 20px;
+            color: #f8c8dc;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #e295b5;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #d16d95;
+        }
+
+        section {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        p {
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* SERVICES */
+        .services {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            width: 250px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* GALLERY */
+        .gallery img {
+            width: 250px;
+            border-radius: 15px;
+            transition: 0.4s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.08);
+        }
+
+        /* CONTACT */
+        .contact {
+            background: #111;
+            color: white;
+        }
+
+        .contact p {
+            color: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div id="home" class="hero">
+    <div>
+        <h1>The Eleven : 11 Unisex Salon</h1>
+        <p>Beauty | Hair | Skin | Grooming</p>
+        <a href="#contact" class="btn">Book Appointment</a>
+    </div>
+</div>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>
+        Located in Amanora Park Town, Hadapsar, Pune,
+        The Eleven : 11 Unisex Salon offers premium beauty,
+        hair, skin, and grooming services for both men and women.
+        Experience luxury and comfort in one place.
+    </p>
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+
+    <div class="services">
+        <div class="card">
+            <h3>Hair Styling</h3>
+            <p>Trendy cuts, coloring & styling</p>
+        </div>
+
+        <div class="card">
+            <h3>Skin Care</h3>
+            <p>Facials & glow treatments</p>
+        </div>
+
+        <div class="card">
+            <h3>Grooming</h3>
+            <p>Beard & personal care services</p>
+        </div>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>Our Work</h2>
+
+    <div class="services gallery">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035">
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e">
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p><b>Phone:</b> 08856884957</p>
+    <p><b>Address:</b> Shop no.04, Gandharv Galaxia, Amanora Park Town, Hadapsar, Pune</p>
+    <p><b>Instagram:</b> @the_eleven11_unisex_salon</p>
+
+    <a href="https://wa.me/918856884957" class="btn">Chat on WhatsApp</a>
+</section>
+
+<script>
+    const sections = document.querySelectorAll("section");
+
+    window.addEventListener("scroll", () => {
+        sections.forEach(sec => {
+            const position = sec.getBoundingClientRect().top;
+            const screen = window.innerHeight;
+
+            if(position < screen - 100){
+                sec.style.opacity = 1;
+                sec.style.transform = "translateY(0)";
+            }
+        });
+    });
+
+    sections.forEach(sec => {
+        sec.style.opacity = 0;
+        sec.style.transform = "translateY(50px)";
+        sec.style.transition = "all 1s ease";
+    });
+</script>
+
+</body>
+</html>
